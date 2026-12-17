@@ -1,21 +1,11 @@
 import { useState, useSyncExternalStore } from "react";
+import BookingForm from "./components/BookingForm.jsx";
 import CustomerRegistrationForm from "./components/CustomerRegistrationForm.jsx";
-import TreatmentSelector from "./components/TreatmentSelector.jsx";
 import {
   addCustomer,
   getCustomerList,
   subscribeToCustomerList,
 } from "./data/customerList.js";
-import {
-  OPENING_HOURS,
-  getHourOptions,
-  getMinuteOptions,
-  validateStartTime,
-  validateTreatmentTime,
-} from "./data/treatments.js";
-
-const HOUR_OPTIONS = getHourOptions();
-const MINUTE_OPTIONS = getMinuteOptions();
 
 function App() {
   const customers = useSyncExternalStore(
@@ -23,26 +13,15 @@ function App() {
     getCustomerList,
   );
   const [searchTerm, setSearchTerm] = useState("");
-  const [selectedTreatment, setSelectedTreatment] = useState(null);
-  const [startTime, setStartTime] = useState("10:00");
-  const [startHour = "10", startMinute = "00"] = startTime.split(":");
-  const startTimeValidation = validateStartTime(startTime);
-
-  function handleSelectTreatment(treatment) {
-    if (!startTimeValidation.isValid) {
-      return;
-    }
-
-    if (!validateTreatmentTime(startTime, treatment.durationMinutes).isValid) {
-      return;
-    }
-
-    setSelectedTreatment(treatment);
-  }
+  const [bookings, setBookings] = useState([]);
 
   function registerCustomer(customer) {
     const customerWithId = { ...customer, id: crypto.randomUUID() };
     addCustomer(customerWithId);
+  }
+
+  function handleCreateBooking(booking) {
+    setBookings((currentBookings) => [...currentBookings, booking]);
   }
 
   const nameSearch = searchTerm.trim().toLocaleLowerCase("sv-SE");
@@ -103,72 +82,14 @@ function App() {
           )}
         </section>
       )}
-      <section className="mt-10" aria-labelledby="treatments-heading">
-        <h2 id="treatments-heading" className="mb-4 text-xl font-semibold">
-          Behandlingar
+      <section className="mt-10" aria-labelledby="booking-heading">
+        <h2 id="booking-heading" className="mb-4 text-xl font-semibold">
+          Skapa bokning
         </h2>
-        <div className="mb-4">
-          <label
-            htmlFor="treatment-start-hour"
-            className="mb-1 block text-sm font-medium"
-          >
-            Starttid (öppettider {OPENING_HOURS.start}–{OPENING_HOURS.end})
-          </label>
-          <div className="flex items-center gap-2">
-            <select
-              id="treatment-start-hour"
-              aria-label="Starttid timme"
-              value={startHour}
-              aria-invalid={!startTimeValidation.isValid}
-              onChange={(event) =>
-                setStartTime(`${event.target.value}:${startMinute}`)
-              }
-              className={`rounded border px-3 py-2 ${
-                startTimeValidation.isValid
-                  ? "border-slate-300 bg-white"
-                  : "border-red-500 bg-red-50"
-              }`}
-            >
-              {HOUR_OPTIONS.map((hour) => (
-                <option key={hour} value={hour}>
-                  {hour}
-                </option>
-              ))}
-            </select>
-            <span aria-hidden="true" className="font-medium text-slate-600">
-              :
-            </span>
-            <select
-              id="treatment-start-minute"
-              aria-label="Starttid minut"
-              value={startMinute}
-              aria-invalid={!startTimeValidation.isValid}
-              onChange={(event) =>
-                setStartTime(`${startHour}:${event.target.value}`)
-              }
-              className={`rounded border px-3 py-2 ${
-                startTimeValidation.isValid
-                  ? "border-slate-300 bg-white"
-                  : "border-red-500 bg-red-50"
-              }`}
-            >
-              {MINUTE_OPTIONS.map((minute) => (
-                <option key={minute} value={minute}>
-                  {minute}
-                </option>
-              ))}
-            </select>
-          </div>
-          {!startTimeValidation.isValid && (
-            <p role="alert" className="mt-1 text-sm text-red-700">
-              {startTimeValidation.error}
-            </p>
-          )}
-        </div>
-        <TreatmentSelector
-          selectedTreatmentId={selectedTreatment?.id ?? ""}
-          onSelect={handleSelectTreatment}
-          startTime={startTime}
+        <BookingForm
+          customers={customers}
+          bookings={bookings}
+          onCreateBooking={handleCreateBooking}
         />
       </section>
     </main>

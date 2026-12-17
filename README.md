@@ -4,20 +4,20 @@ Ett bokningssystem åt Hårresande AB. <En mening om vad systemet gör för salo
 
 ## Länkar
 
-- Tavla: <länk till GitHub Projects>
-- Dokumentation: <länk till Wikin>
-- Pipeline: <länk till Actions>
+- Tavla: https://github.com/users/kokobus122/projects/1
+- Dokumentation: https://github.com/kokobus122/actions-grupp/wiki
+- Pipeline: https://github.com/kokobus122/actions-grupp/actions
 
 ## Metod
 
-Vi arbetar med <Scrum/Kanban>. Motiveringen och <sprintmålen/reglerna för flödet> står i projektkortet i Wikin.
+Vi arbetar med Kanban. Motiveringen och reglerna för flödet står i projektkortet i Wikin.
 
 ## Definition of Done
 
 - mergad via pull request
 - pipelinen är grön
 - acceptance criteria är uppfyllda
-- <det ni lägger till själva>
+- kortet ligger i klar
 
 ## Kom igång
 

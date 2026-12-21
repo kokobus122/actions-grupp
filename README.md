@@ -44,6 +44,6 @@ Du behöver Node.js 22 eller senare.
 |---|---|
 | Christofer | Developer |
 | Samuel | Developer |
-| Mirzai | Developer |
+| Radin | Developer |
 | Amar | Developer |
 | Mattias | Developer |

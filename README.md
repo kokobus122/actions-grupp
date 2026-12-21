@@ -42,7 +42,7 @@ Du behöver Node.js 22 eller senare.
 
 | Namn | Roll i projektet |
 |---|---|
-| koko | Developer |
+| Christofer | Developer |
 | Samuel | Developer |
 | Mirzai | Developer |
 | Amar | Developer |

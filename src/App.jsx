@@ -6,6 +6,7 @@ import {
   getCustomerList,
   subscribeToCustomerList,
 } from "./data/customerList.js";
+import TodaysBookings from "./components/TodaysBookings.jsx";
 
 function App() {
   const customers = useSyncExternalStore(
@@ -22,6 +23,14 @@ function App() {
 
   function handleCreateBooking(booking) {
     setBookings((currentBookings) => [...currentBookings, booking]);
+  }
+
+  function handleRegisterPayment(bookingId, paymentMethod) {
+    setBookings((currentBookings) =>
+      currentBookings.map((booking) =>
+        booking.id === bookingId ? { ...booking, paymentMethod } : booking,
+      ),
+    );
   }
 
   const nameSearch = searchTerm.trim().toLocaleLowerCase("sv-SE");
@@ -51,7 +60,7 @@ function App() {
             htmlFor="customer-search"
             className="mb-2 block text-sm font-medium"
           >
-            Sök på namn eller telefonnummer
+            Sök på namn eller telefonnummfer
           </label>
           <input
             id="customer-search"
@@ -92,6 +101,11 @@ function App() {
           onCreateBooking={handleCreateBooking}
         />
       </section>
+      <TodaysBookings
+        bookings={bookings}
+        customers={customers}
+        onRegisterPayment={handleRegisterPayment}
+      />
     </main>
   );
 }

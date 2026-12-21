@@ -60,7 +60,7 @@ function App() {
             htmlFor="customer-search"
             className="mb-2 block text-sm font-medium"
           >
-            Sök på namn eller telefonnummfer
+            Sök på namn eller telefonnummer
           </label>
           <input
             id="customer-search"

@@ -42,8 +42,8 @@ Du behöver Node.js 22 eller senare.
 
 | Namn | Roll i projektet |
 |---|---|
-| Christofer | Developer |
-| Samuel | Developer |
-| Radin | Developer |
-| Amar | Developer |
-| Mattias | Developer |
+| Christofer | Flödesansvarig/utvecklare |
+| Samuel | Utvecklare |
+| Radin | Utvecklare |
+| Amar | Utvecklare |
+| Mattias | Utvecklare |

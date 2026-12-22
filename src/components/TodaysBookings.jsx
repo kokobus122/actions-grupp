@@ -15,6 +15,9 @@ function TodaysBookings({ bookings, customers, onRegisterPayment }) {
   const todaysBookings = bookings
     .filter((booking) => booking.date === todayDate)
     .sort((first, second) => first.startTime.localeCompare(second.startTime));
+  const paidRevenue = todaysBookings
+    .filter((booking) => booking.paymentMethod)
+    .reduce((total, booking) => total + booking.priceSek, 0);
 
   return (
     <section className="mt-10" aria-labelledby="todays-bookings-heading">
@@ -24,6 +27,16 @@ function TodaysBookings({ bookings, customers, onRegisterPayment }) {
       >
         Dagens bokningar
       </h2>
+      <p className="mb-4 text-sm">
+        Dagens betalda intäkter:{" "}
+        <span className="font-semibold">
+          {new Intl.NumberFormat("sv-SE", {
+            style: "currency",
+            currency: "SEK",
+            maximumFractionDigits: 0,
+          }).format(paidRevenue)}
+        </span>
+      </p>
       {todaysBookings.length > 0 ? (
         <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
